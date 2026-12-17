@@ -134,6 +134,35 @@ Download the manifest from one of these locations:
 - [manifest.xml](https://omegarhovega.github.io/XLerate/manifest.xml)
 - [XLerate/manifest.xml](./XLerate/manifest.xml)
 
+## Instalação sem admin (XLerate Pessoal, Windows)
+
+Use este caminho se o fluxo de pasta compartilhada abaixo pedir usuário e
+senha de administrador (criar um compartilhamento de rede no Windows exige
+admin).
+
+1. Feche o Excel.
+2. No PowerShell, na raiz deste repositório:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\Instalar-XLerate.ps1
+   ```
+
+3. Abra o Excel. A aba **XLerate** aparece sozinha, nesta e em todas as
+   próximas aberturas. Não é preciso adicionar o suplemento de novo.
+
+O script copia o `manifest.xml` para `%LOCALAPPDATA%\XLerate Pessoal` e o
+registra em `HKCU\Software\Microsoft\Office\16.0\WEF\Developer`, a chave por
+usuário que o Excel lê a cada inicialização. Por ser `HKCU`, não precisa de admin.
+O código vem do GitHub Pages, então atualizações só de código chegam sozinhas.
+Rode o script de novo apenas quando o manifest mudar.
+
+Para remover: `.\Instalar-XLerate.ps1 -Desinstalar`.
+
+Se a aba não aparecer, a política de TI da empresa pode bloquear o sideload
+de desenvolvedor. Nesse caso, a alternativa é o Excel na web: **Home →
+Add-ins → More Add-ins → My Add-ins → Upload My Add-in** e envie o
+`manifest.xml`.
+
 ## How to Install in Excel
 
 For Excel Desktop, the reliable installation path is via a **shared-folder add-in catalog**.
